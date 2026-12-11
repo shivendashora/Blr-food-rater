@@ -202,7 +202,3 @@ app reads it only when there is no local `data/rater.db`, and shows a banner say
 - Hand-label 100 mentions and report precision/recall and Cohen's κ vs the keyword baseline.
 - Per-branch scores for local chains; complaint clustering ("long wait", "oily"); score trends over time.
 - More sources with free access as they become available; a second model to settle disagreements.
-
-## AI tools used
-- **Gemini** (`gemini-flash-lite-latest`, free tier) judges each mention, as described above.
-- Development assistance: *(state any coding assistant you used here, if your submission asks for it)*
