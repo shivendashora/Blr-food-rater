@@ -1,0 +1,8 @@
+# Instagram professional (Creator/Business) accounts of Bangalore food bloggers
+# to read with the Business Discovery API. Add usernames after checking each one
+# on instagram.com: it must be public and a professional account.
+# Their sponsored posts are detected and excluded downstream, so it is fine to
+# include creators who do paid collaborations.
+creators: []
+#  - some_bangalore_food_blogger
+#  - another_creator

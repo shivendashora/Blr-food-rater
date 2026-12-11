@@ -1,0 +1,7 @@
+[theme]
+base = "light"
+primaryColor = "#257de0"      # dataviz reference palette slot 1 (matches the chart)
+textColor = "#191919"
+
+[browser]
+gatherUsageStats = false

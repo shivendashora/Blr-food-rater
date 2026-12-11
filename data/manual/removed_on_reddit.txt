@@ -1,0 +1,11 @@
+# Reddit items whose current state on Reddit we know, but the archives don't.
+# One link per line (any Reddit link form), optionally followed by "| status":
+#   | author_deleted   the author deleted the comment/post        -> excluded
+#   | mod_removed      removed by moderators / Reddit              -> excluded
+#   | post_removed     the post was removed, this comment is still visible -> kept, marked
+#   | live             checked, still there                        -> kept
+#   (no tag)           gone, kind unknown                          -> excluded as "removed on Reddit (reported)"
+# `python -m rater.cli verify` fills the same statuses automatically once Reddit API keys are in .env.
+
+# Al-Daaz evidence ("I live in HSR... my go-to places"): reported deleted 10 Dec 2026, kind not confirmed
+https://www.reddit.com/r/bangalore/comments/1h3ch48/comment/lzvxl83/

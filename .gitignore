@@ -1,0 +1,29 @@
+# --- secrets ---
+.env
+
+# --- AI-assistant / editor tooling files (not part of the project) ---
+CLAUDE.md
+.claude/
+.cursor/
+.vscode/
+.idea/
+
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
+
+# --- collected data, database and logs (rebuilt by the pipeline; third-party text) ---
+data/raw/
+data/processed/
+data/cache/
+data/rater.db
+data/rater.db-*
+data/.pipeline.lock
+data/eval/*.json
+logs/
+demo_data/
+
+# --- OS ---
+Thumbs.db
+.DS_Store

@@ -1,0 +1,149 @@
+# Restaurants to rate, with the spellings and nicknames people actually use.
+#
+# aliases    lower-case strings matched on word boundaries (exact), plus a fuzzy pass
+#            for typos ("vidhyarthi bhavan", "meghna"). Keep them specific.
+# ambiguous  aliases that also mean something else (Nandini milk, MTR packaged foods,
+#            actor Nagarjuna, the word "empire"). A mention matched ONLY by one of
+#            these is kept as a candidate but must be confirmed by the LLM step.
+# instagram  OPTIONAL: the restaurant's own Instagram professional-account username.
+#            Fill in after checking it on instagram.com. Their posts are marked as
+#            owner content (promotional) and never count towards scores.
+# google_query  text used for the Google Places lookup (validation + extra reviews).
+
+- id: vidyarthi_bhavan
+  name: Vidyarthi Bhavan
+  aliases: [vidyarthi bhavan, vidhyarthi bhavan, vidyarthi bhavana, vidyarthi]
+  ambiguous: [vb]
+  google_query: Vidyarthi Bhavan Basavanagudi Bangalore
+
+- id: mtr
+  name: MTR (Mavalli Tiffin Rooms)
+  aliases: [mavalli tiffin room, mavalli tiffin rooms, mtr lalbagh]
+  ambiguous: [mtr]            # also MTR Foods, the packaged-food brand
+  google_query: Mavalli Tiffin Rooms Lalbagh Road Bangalore
+
+- id: ctr
+  name: CTR (Shri Sagar / Central Tiffin Room)
+  aliases: [central tiffin room, shri sagar, sri sagar, ctr malleshwaram]
+  ambiguous: [ctr]
+  google_query: Central Tiffin Room Malleshwaram Bangalore
+
+- id: brahmins_coffee_bar
+  name: Brahmin's Coffee Bar
+  aliases: [brahmins coffee bar, brahmin coffee bar, brahmins cafe]
+  ambiguous: [brahmins]
+  google_query: Brahmins Coffee Bar Basavanagudi Bangalore
+
+- id: veena_stores
+  name: Veena Stores
+  aliases: [veena stores, veena store]
+  ambiguous: []
+  google_query: Veena Stores Malleshwaram Bangalore
+
+- id: rameshwaram_cafe
+  name: The Rameshwaram Cafe
+  aliases: [rameshwaram cafe, rameswaram cafe, rameshwaram]
+  ambiguous: [trc]
+  google_query: The Rameshwaram Cafe Indiranagar Bangalore
+
+- id: taaza_thindi
+  name: Taaza Thindi
+  aliases: [taaza thindi, taza thindi, tazza thindi]
+  ambiguous: []
+  google_query: Taaza Thindi Jayanagar Bangalore
+
+- id: meghana_foods
+  name: Meghana Foods
+  aliases: [meghana foods, meghana's, meghanas, meghana biryani, meghana]
+  ambiguous: [meghna]
+  google_query: Meghana Foods Koramangala Bangalore
+
+- id: nagarjuna
+  name: Nagarjuna
+  aliases: [nagarjuna restaurant, nagarjuna residency, nagarjuna meals, nagarjuna]
+  ambiguous: []               # the bare word can also be the actor: LLM confirms
+  google_query: Nagarjuna Residency Road Bangalore
+
+- id: nandhini
+  name: Nandhini Deluxe
+  aliases: [nandhini deluxe, nandhini hotel, nandhini]
+  ambiguous: [nandini]        # also Nandini, the KMF milk brand
+  google_query: Nandhini Deluxe Bangalore
+
+- id: empire
+  name: Empire Restaurant
+  aliases: [empire restaurant, hotel empire, empire hotel]
+  ambiguous: [empire]
+  google_query: Empire Restaurant Church Street Bangalore
+
+- id: shivaji_military_hotel
+  name: Shivaji Military Hotel
+  aliases: [shivaji military hotel, shivaji military, shivaji hotel]
+  ambiguous: [smh]
+  google_query: Shivaji Military Hotel Jayanagar Bangalore
+
+- id: airlines_hotel
+  name: Airlines Hotel
+  aliases: [airlines hotel]
+  ambiguous: [airlines]
+  google_query: Airlines Hotel Lavelle Road Bangalore
+
+- id: koshys
+  name: Koshy's
+  aliases: [koshys, koshy's, koshy]
+  ambiguous: []
+  google_query: Koshys St Marks Road Bangalore
+
+- id: karavalli
+  name: Karavalli
+  aliases: [karavalli]
+  ambiguous: []
+  google_query: Karavalli Taj Gateway Residency Road Bangalore
+
+- id: hotel_fanoos
+  name: Hotel Fanoos
+  aliases: [hotel fanoos, fanoos]
+  ambiguous: []
+  google_query: Hotel Fanoos Frazer Town Bangalore
+
+- id: truffles
+  name: Truffles
+  aliases: [truffles]
+  ambiguous: []
+  google_query: Truffles Koramangala Bangalore
+
+- id: corner_house
+  name: Corner House
+  aliases: [corner house, cornerhouse]
+  ambiguous: []
+  google_query: Corner House Ice Creams Bangalore
+
+- id: toit
+  name: Toit
+  aliases: [toit brewpub, toit]
+  ambiguous: []
+  google_query: Toit Brewpub Indiranagar Bangalore
+
+- id: byg_brewski
+  name: Byg Brewski
+  aliases: [byg brewski, big brewski, byg]
+  ambiguous: []
+  google_query: Byg Brewski Brewing Company Hennur Bangalore
+
+- id: arbor_brewing
+  name: Arbor Brewing Company
+  aliases: [arbor brewing, arbor brewing company]
+  ambiguous: [arbor]
+  google_query: Arbor Brewing Company Magrath Road Bangalore
+
+- id: glens_bakehouse
+  name: Glen's Bakehouse
+  aliases: [glens bakehouse, glen's bakehouse, glens bake house, glens]
+  ambiguous: []
+  google_query: Glens Bakehouse Indiranagar Bangalore
+
+- id: hole_in_the_wall
+  name: Hole in the Wall Cafe
+  aliases: [hole in the wall cafe, hole in the wall]
+  ambiguous: []
+  google_query: Hole in the Wall Cafe Koramangala Bangalore
