@@ -8,6 +8,9 @@ cd C:\Users\shive\blr-food-rater
 
 Follow the steps in order the first time. After that, steps 3 and 4 are all you need.
 
+**Only want to see the results?** Do step 1 (keys not needed) and step 4: the app opens on the
+included snapshot (`snapshot/rater_snapshot.db`) when there is no local database yet.
+
 ---
 
 ## 1. One-time setup
@@ -78,6 +81,7 @@ runs, it refreshes itself within 30 seconds of each scoring run.
 | YouTube part only (collect → score → check → score) | `powershell -ExecutionPolicy Bypass -File .\run_youtube.ps1` |
 | Rescore everything from the saved data (no fetching) | `.\.venv\Scripts\python -m rater.cli ingest` |
 | What is in the database (counts, runs, top restaurants) | `.\.venv\Scripts\python -m rater.cli db -n 30` |
+| Refresh the shareable snapshot before committing | `.\.venv\Scripts\python -m rater.cli snapshot` |
 
 Schedule the nightly refresh (runs at 02:00, wakes the PC; skips itself while a full run is going):
 

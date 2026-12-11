@@ -6,6 +6,10 @@ ambience and overall**, with an uncertainty range, a confidence level, and the r
 every number. Everything runs on free sources and free API tiers (₹0).
 
 > How to run it: see **[COMMANDS.md](COMMANDS.md)**.
+>
+> **Just want to look at the results?** `snapshot/rater_snapshot.db` is a small copy of the latest run.
+> After cloning, set up the environment and start the app (COMMANDS.md steps 1 and 4): it opens on the
+> snapshot with no API keys and no collection run.
 
 ---
 
@@ -162,13 +166,21 @@ rater/
   ingest.py                raw data → database (re-runnable)
   db.py, ui_data.py        SQLite schema and read access for the app
   show.py, llm_sample.py   inspection tools
+  snapshot.py              builds snapshot/rater_snapshot.db (shareable, anonymised)
 config/areas/hsr_layout.yaml   generated restaurant list
 data/manual/removed_on_reddit.txt   links known to be deleted on Reddit
+snapshot/rater_snapshot.db          anonymised results of the latest run (used when no local database)
 run_full_pipeline.ps1  run_youtube.ps1  run_overnight.ps1  run_app.ps1
 PLAN.md                    original design notes
 ```
 
 Collected data, the database, caches, logs and `.env` are git-ignored; the pipeline rebuilds them.
+
+**`snapshot/rater_snapshot.db`** (about 1.7 MB) is the only data in the repository. It is built by
+`python -m rater.cli snapshot` and holds the restaurants, scores and, for each mention, a short quote
+(at most 300 characters), link, date, votes, source, status and the model's verdict. It contains **no
+author names, no full comment texts, no raw API replies, and nothing that was deleted or removed**. The
+app reads it only when there is no local `data/rater.db`, and shows a banner saying so.
 
 ---
 

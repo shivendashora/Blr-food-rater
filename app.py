@@ -17,6 +17,7 @@ from rater import ui_data as U
 
 st.set_page_config(page_title="HSR Restaurant Rater", page_icon="🍽", layout="wide")
 BLUE, GREY, INK_2 = "#257de0", "#666666", "#666666"     # dataviz reference palette, slot 1
+SITE = {"reddit": "Reddit", "youtube": "YouTube", "instagram": "Instagram"}
 DIM_LABEL = {"taste": "Taste", "value": "Value for money", "quality": "Quality & hygiene",
              "service": "Service", "ambience": "Ambience", "overall": "Overall"}
 
@@ -59,12 +60,16 @@ def fmt(v, nd=1) -> str:
 
 # ---------------------------------------------------------------- page 1: list
 def list_page() -> None:
-    sources = ", ".join(sorted(M["source"].str.capitalize().unique()))
+    sources = " and ".join(SITE.get(x, x) for x in sorted(M["source"].unique()))
     st.title("🍽 HSR Layout Restaurant Rater")
     st.caption(f"What people say on {sources} about restaurants within 2 km of HSR Layout, "
                f"Bengaluru · {len(T)} restaurants · {len(M)} mentions found, "
                f"{int((M['excluded_reason'].isna()).sum())} used · scored by {run['annotator']}")
     watch_for_new_data()
+    if U.using_snapshot():
+        st.info(f"Showing the shared snapshot from {U.local_time(run['finished_at'])} (no local "
+                f"database yet). Quotes are shortened and author names removed. Run the pipeline "
+                f"(see COMMANDS.md) for fresh data.", icon="📦")
     rd = M[M["source"] == "reddit"]
     used_rd = rd[rd["excluded_reason"].isna()]
     gone = rd["reddit_status"].isin(["author_deleted", "mod_removed", "removed"]).sum()
@@ -132,8 +137,8 @@ def list_page() -> None:
 def reddit_marker(m: pd.Series, date: str) -> str:
     """One line saying what we know about this item on Reddit today."""
     st_, when = m.get("reddit_status") or "", m.get("reddit_checked_at")
-    checked = U.local_time(when)[:11] if when else ""
-    site = str(m["source"]).capitalize()
+    checked = U.local_time(when)[:11] if isinstance(when, str) and when else ""
+    site = SITE.get(str(m["source"]), str(m["source"]))
     if st_ == "live":
         return f"🟢 Checked on {site} {checked}: still live · posted {date}"
     if st_ == "post_removed":
@@ -164,8 +169,8 @@ def evidence_card(m: pd.Series, dim: str) -> None:
         badges.append(f"📋 list of {m['list_size']} places (counts 1/{m['list_size']})")
     where = (m["context"] or "")[:60]
     date = m["created"].strftime("%b %Y") if pd.notna(m["created"]) else ""
-    meta = [f"{m['source'].capitalize()} {m['kind']}", where, f"▲{m['votes']}",
-            f"[open on {str(m['source']).capitalize()} ↗]({m['url']})", *badges]
+    site = SITE.get(str(m["source"]), str(m["source"]))
+    meta = [f"{site} {m['kind']}", where, f"▲{m['votes']}", f"[open on {site} ↗]({m['url']})", *badges]
     with st.container(border=True):
         st.markdown(f"**{sign}** ({v:+d}) · “{text}”" if v is not None else f"“{text}”")
         st.caption(" · ".join(x for x in meta if x))

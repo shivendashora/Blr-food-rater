@@ -7,7 +7,15 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from rater.db import DB_PATH
+from rater.db import DB_PATH as LOCAL_DB
+from rater.snapshot import SNAPSHOT_PATH
+
+# Local database if the pipeline has run here; otherwise the committed snapshot.
+DB_PATH = LOCAL_DB if LOCAL_DB.exists() else SNAPSHOT_PATH
+
+
+def using_snapshot() -> bool:
+    return DB_PATH == SNAPSHOT_PATH
 
 DIMS = ["taste", "value", "quality", "service", "ambience"]
 ALL_DIMS = DIMS + ["overall"]
@@ -84,8 +92,8 @@ def load(run_id: int) -> dict:
             "prior": meta.get("prior", {}), "settings": meta.get("settings", {})}
 
 
-def local_time(iso: str | None) -> str:
-    if not iso:
+def local_time(iso) -> str:
+    if not isinstance(iso, str) or not iso:      # None / NaN from empty database cells
         return "—"
     dt = datetime.fromisoformat(iso)
     if dt.tzinfo is None:
