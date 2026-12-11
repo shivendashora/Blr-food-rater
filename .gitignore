@@ -3,6 +3,7 @@
 
 # --- AI-assistant / editor tooling files (not part of the project) ---
 CLAUDE.md
+PLAN.md
 .claude/
 .cursor/
 .vscode/

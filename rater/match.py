@@ -239,7 +239,7 @@ def build_mentions(docs: list[dict], restaurants: list[dict]) -> list[dict]:
     mentions = []
     for d in docs:
         hits = matcher.match(d["text"])
-        # Context attribution (PLAN 4.4): a reply in a thread / under a video about ONE
+        # Context attribution: a reply in a thread / under a video about ONE
         # restaurant usually doesn't repeat the name ("the ghee roast was too oily").
         # If the text names no restaurant itself, attribute it to the context one; the
         # LLM's about_restaurant check confirms it.

@@ -171,7 +171,6 @@ config/areas/hsr_layout.yaml   generated restaurant list
 data/manual/removed_on_reddit.txt   links known to be deleted on Reddit
 snapshot/rater_snapshot.db          anonymised results of the latest run (used when no local database)
 run_full_pipeline.ps1  run_youtube.ps1  run_overnight.ps1  run_app.ps1
-PLAN.md                    original design notes
 ```
 
 Collected data, the database, caches, logs and `.env` are git-ignored; the pipeline rebuilds them.
